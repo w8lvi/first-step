@@ -21,13 +21,14 @@ button,a.b{font:800 18px/1.2 Nunito,system-ui,sans-serif;color:var(--ink);cursor
 .bar{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:20px}
 .bar a.u{min-height:44px;font-size:15px;padding:0 18px;background:#fff;color:var(--red)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(min-width:520px){body{min-height:100vh;display:grid;place-items:center;background:#D5E8E1}#app{width:390px;height:844px;min-height:0;margin:0;outline:10px solid #12332D;border-radius:36px;overflow:hidden auto;scrollbar-width:none;clip-path:inset(-10px round 46px)}.top{border-radius:0 0 30px 30px}}
 </style>
 </head>
 <body>
 <div id="app">
 <style>
 #home{color:#fff}
-.sky{flex:1;min-height:560px;position:relative;overflow:hidden;padding:20px 24px 0;transition:background-color .9s,color .5s}
+.sky{flex:1;min-height:500px;position:relative;overflow:hidden;padding:20px 24px 0;transition:background-color .9s,color .5s}
 .sky>div{position:relative;z-index:1}
 .sky h1{font-size:42px;margin-top:26px}
 .sky p{font-size:18px;font-weight:700;margin-top:12px}
@@ -51,7 +52,7 @@ button,a.b{font:800 18px/1.2 Nunito,system-ui,sans-serif;color:var(--ink);cursor
 <div aria-live="polite"><h1 id="t">Today can feel heavy.</h1><p id="s">You do not have to carry it alone.</p></div>
 </div>
 <div class="ground" id="climb"><p style="color:#CFE8E0;text-align:center">Tap to climb. Support waits at the top.</p><button id="go" type="button">Take the first step</button><a class="skip" href="#types">Skip to support</a></div>
-<div class="ground" id="choices" hidden><a class="b" style="background:var(--gold)" href="#help">I need help<span aria-hidden="true">&rsaquo;</span></a><a class="b" style="background:var(--mint)" href="#someone">I'm worried about someone<span aria-hidden="true">&rsaquo;</span></a><a class="b" style="background:#fff" href="#learn">I want to learn<span aria-hidden="true">&rsaquo;</span></a></div>
+<div class="ground" id="menu" hidden><a class="b" style="background:var(--gold)" href="#help">I need help<span aria-hidden="true">&rsaquo;</span></a><a class="b" style="background:var(--mint)" href="#someone">I'm worried about someone<span aria-hidden="true">&rsaquo;</span></a><a class="b" style="background:#fff" href="#learn">I want to learn<span aria-hidden="true">&rsaquo;</span></a></div>
 </section>
 <style>
 .top{position:relative;overflow:hidden;color:#fff;padding:20px 24px 24px;border-radius:0 0 32px 32px}
@@ -104,8 +105,8 @@ const $=i=>document.getElementById(i),mk=(p,t,c)=>{const b=document.createElemen
 const T=[["Today can feel heavy.","You do not have to carry it alone.","Take the first step"],["You showed up. That counts.","Small steps still move you forward.","Take another step"],["Talking can lighten the load.","You choose what to share.","One more step"],["Look how far you came.","What do you need now?",""]];
 const lit=["#2F8F79","#55AE98","#8ECDBB","#F1FBF7"];
 let k=0;
-const climb=()=>{const top=k===3,c=top?"#12332D":"#fff";$('sky').style.backgroundColor=["#10213F","#46307A","#A8324F","#FFB648"][k];$('sky').style.color=c;$('stars').style.opacity=[1,.6,.15,0][k];$('sun').style.transform=`translateY(${[540,380,240,112][k]}px)`;$('man').style.transform=`translate(${49+97.5*k}px,${294-50*k}px)`;$('limbs').setAttribute('stroke',c);$('face').setAttribute('fill',c);$('arm').setAttribute('d',top?'M0-58L27-76':'M0-58L17-44');[...$('stairs').children].forEach((r,i)=>r.setAttribute('fill',i<=k?lit[i]:'#174F45'));$('t').textContent=T[k][0];$('s').textContent=T[k][1];$('go').textContent=T[k][2];$('climb').hidden=top;$('choices').hidden=!top};
-$('go').onclick=()=>{k=Math.min(3,k+1);climb();if(k===3)$('choices').querySelector('a').focus({preventScroll:true})};
+const climb=()=>{const top=k===3,c=top?"#12332D":"#fff";$('sky').style.backgroundColor=["#10213F","#46307A","#A8324F","#FFB648"][k];$('sky').style.color=c;$('stars').style.opacity=[1,.6,.15,0][k];$('sun').style.transform=`translateY(${[540,380,240,112][k]}px)`;$('man').style.transform=`translate(${49+97.5*k}px,${294-50*k}px)`;$('limbs').setAttribute('stroke',c);$('face').setAttribute('fill',c);$('arm').setAttribute('d',top?'M0-58L27-76':'M0-58L17-44');[...$('stairs').children].forEach((r,i)=>r.setAttribute('fill',i<=k?lit[i]:'#174F45'));$('t').textContent=T[k][0];$('s').textContent=T[k][1];$('go').textContent=T[k][2];$('climb').hidden=top;$('menu').hidden=!top};
+$('go').onclick=()=>{k=Math.min(3,k+1);climb();if(k===3)$('menu').querySelector('a').focus({preventScroll:true})};
 const O=[["Someone to talk to","Counselling","Talk privately with a trained person about what is going on."],["Medical help","A doctor or clinic","Do not stop suddenly on your own if you use every day. A doctor can help you do it safely."],["A place to recover","Rehabilitation","A structured programme with daily support."],["Staying on track","Aftercare","Ongoing support after treatment, such as peer groups."]];
 const pick=n=>{[...$('opts').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));$('ot').textContent=O[n][1];$('ox').textContent=O[n][2]};
 O.forEach((o,i)=>{const b=mk('button',o[0],'opt');b.type='button';b.onclick=()=>pick(i);$('opts').append(b)});pick(0);
@@ -116,7 +117,9 @@ const say=a=>{$('r').textContent=(a===Q[q][1]?'Correct. ':'Not quite. ')+(Q[q][1
 $('my').onclick=()=>say('m');$('fa').onclick=()=>say('f');$('nx').onclick=()=>{q=(q+1)%3;ask()};ask();
 ["Helpline","Local support centre"].forEach(n=>{const d=mk('div','','card svc'),p=mk('p','Number and hours to be added'),b=mk('button','Call');b.type='button';b.setAttribute('aria-label','Call '+n);p.setAttribute('aria-live','polite');b.onclick=()=>{p.textContent='This is a concept. A checked number will go here.'};d.append(mk('h2',n),p,b);$('svc').append(d)});
 const show=()=>{let h=location.hash.slice(1);if(h==='choices'){k=3;climb();h='home'}else if(!$(h)||$(h).tagName!=='SECTION'){h='home'}
-document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==h);const n=$(h).dataset.nav;$('nav').hidden=!n;$('foot').hidden=false;$('foot').style.cssText=n?'padding:0 24px 12px':'padding:0 24px 14px;margin:0;background:#0A3B32;color:#CFE8E0';document.querySelectorAll('nav a').forEach(a=>a.dataset.k===n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
+document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==h);const n=$(h).dataset.nav;$('nav').hidden=!n;$('foot').hidden=false;$('foot').style.cssText=n?'padding:0 24px 12px':'padding:0 24px 14px;margin:0;background:#0A3B32;color:#CFE8E0';document.querySelectorAll('nav a').forEach(a=>a.dataset.k===n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0);$('app').scrollTop=0};
+const fit=()=>$('app').style.zoom=innerWidth<520?1:Math.max(.6,Math.min(1,(innerHeight-44)/844));
+addEventListener('resize',fit);fit();
 addEventListener('hashchange',show);show();
 }
 </script>
