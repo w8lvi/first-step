@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Step</title>
+<meta name="description" content="First Step: a student concept for SDG 3.5 that helps people understand substance abuse and find support.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#12332D;--green:#0A3B32;--gold:#FFC66E;--mint:#CFE8E0;--red:#A3281C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0A3B32;color:var(--ink);font:500 16px/1.42 Nunito,system-ui,sans-serif;overflow-x:clip}
+#app{max-width:440px;margin:0 auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:#F1F7F5}
+section{flex:1;display:flex;flex-direction:column}
+section[hidden],[hidden]{display:none!important}
+h1{margin:0;font-weight:900;font-size:32px;line-height:1.06;letter-spacing:-.5px;text-wrap:balance}
+h2{margin:0;font-size:18px;font-weight:800;line-height:1.3}
+p{margin:0}
+button,a.b{font:800 18px/1.2 Nunito,system-ui,sans-serif;color:var(--ink);cursor:pointer;border:0;text-decoration:none;display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 22px;border-radius:28px}
+:focus-visible{outline:3px solid #2B6FD6;outline-offset:3px}
+.bar{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:20px}
+.bar a.u{min-height:44px;font-size:15px;padding:0 18px;background:#fff;color:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<style>
+#home{color:#fff}
+.sky{flex:1;min-height:560px;position:relative;overflow:hidden;padding:20px 24px 0;transition:background-color .9s,color .5s}
+.sky>div{position:relative;z-index:1}
+.sky h1{font-size:42px;margin-top:26px}
+.sky p{font-size:18px;font-weight:700;margin-top:12px}
+.sky svg{position:absolute;left:0;bottom:0;width:100%;height:auto;overflow:visible}
+.mv{transition:transform .9s cubic-bezier(.3,.8,.3,1),opacity .9s,fill .9s}
+.fig{transition:stroke .5s,fill .5s}
+.ground{background:var(--green);min-height:248px;padding:22px 24px 14px;display:flex;flex-direction:column;gap:10px}
+.ground a.b{justify-content:space-between;min-height:60px;border-radius:20px}
+#go{background:var(--gold);min-height:68px;border-radius:34px;font-size:21px;font-weight:900;margin-top:6px}
+.skip{color:#fff;font-weight:700;text-align:center;min-height:44px;line-height:44px}
+</style>
+<section id="home">
+<div class="sky" id="sky" style="background-color:#10213F">
+<svg viewBox="0 0 390 340" role="img" aria-label="A person climbing four steps towards the sunrise">
+<g id="stars" class="mv" fill="#fff"><circle cx="40" cy="40" r="2"/><circle cx="96" cy="92" r="1.5"/><circle cx="150" cy="36" r="2.5"/><circle cx="214" cy="78" r="1.5"/><circle cx="262" cy="30" r="2"/><circle cx="330" cy="60" r="2.500"/><circle cx="362" cy="8" r="1.5"/><circle cx="70" cy="160" r="2"/><circle cx="180" cy="150" r="1.5"/><circle cx="300" cy="120" r="2"/></g>
+<g id="sun" class="mv" style="transform:translateY(540px)"><circle cx="300" r="215" fill="#FFE9B0" opacity=".22"/><circle cx="300" r="155" fill="#FFE9B0" opacity=".35"/><circle cx="300" r="98" fill="#FFF3CF"/></g>
+<g id="stairs"><rect class="mv" x="0" y="300" width="98" height="41" fill="#2F8F79"/><rect class="mv" x="97.5" y="250" width="98" height="91" fill="#174F45"/><rect class="mv" x="195" y="200" width="98" height="141" fill="#174F45"/><rect class="mv" x="292.5" y="150" width="98" height="191" fill="#174F45"/></g>
+<g id="man" class="mv" style="transform:translate(49px,294px)"><g id="limbs" class="fig" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M0-62V-34L-14-6"/><path d="M0-34L15-24V-6"/><path id="arm" d="M0-58L17-44"/><path d="M0-58L-16-40"/></g><circle id="face" class="fig" cy="-82" r="13" fill="#fff"/></g>
+</svg>
+<div class="bar"><span>First Step</span><a class="b u" href="#support">Urgent help</a></div>
+<div aria-live="polite"><h1 id="t">Today can feel heavy.</h1><p id="s">You do not have to carry it alone.</p></div>
+</div>
+<div class="ground" id="climb"><p style="color:#CFE8E0;text-align:center">Tap to climb. Support waits at the top.</p><button id="go" type="button">Take the first step</button><a class="skip" href="#types">Skip to support</a></div>
+<div class="ground" id="choices" hidden><a class="b" style="background:var(--gold)" href="#help">I need help<span aria-hidden="true">&rsaquo;</span></a><a class="b" style="background:var(--mint)" href="#someone">I'm worried about someone<span aria-hidden="true">&rsaquo;</span></a><a class="b" style="background:#fff" href="#learn">I want to learn<span aria-hidden="true">&rsaquo;</span></a></div>
+</section>
+<style>
+.top{position:relative;overflow:hidden;color:#fff;padding:20px 24px 24px;border-radius:0 0 32px 32px}
+.top::before,.top::after{content:"";position:absolute;border-radius:50%;background:#FFE9B0;opacity:.1;right:-70px;bottom:-130px;width:260px;height:260px}
+.top::after{right:-15px;bottom:-75px;width:150px;height:150px;opacity:.14}
+.top>*{position:relative;z-index:1}
+.top h1{margin-top:18px}.top p{margin-top:8px;font-weight:700}
+.bar a.back{width:44px;min-height:44px;padding:0 0 4px;background:#fff;font-size:28px;border-radius:50%}
+.in{flex:1;padding:18px 24px;display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border-radius:20px;padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.in>.b{background:#0F5C4D;color:#fff;margin-top:auto}
+.opt{justify-content:flex-start;text-align:left;background:#fff;border:2px solid #fff;border-radius:18px;font-size:17px;font-weight:700}
+.opt[aria-pressed=true]{border-color:#46307A;background:#E8E1F7}
+ul,ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.quiz{background:#10213F;color:#fff;border-radius:24px;padding:22px;min-height:300px;display:flex;flex-direction:column;gap:14px}
+.quiz .q{font-size:24px;line-height:1.22;font-weight:900}
+.two{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+nav{background:#fff;display:grid;grid-template-columns:repeat(3,1fr);padding:12px 16px;position:sticky;bottom:0}
+nav a{min-height:48px;line-height:48px;border-radius:24px;text-align:center;font-weight:700;color:#3A5A53;text-decoration:none}
+nav a[aria-current]{background:#0F5C4D;color:#fff}
+.note{text-wrap:balance;font-size:14px;color:#3A5A53;text-align:center}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;row-gap:2px;align-items:center}.svc h2{grid-area:1/1}.svc p{grid-area:2/1}.svc button{grid-area:1/2/3/3;background:#0F5C4D;color:#fff;min-height:48px;font-size:16px}
+</style>
+<section id="help" data-nav="home" hidden>
+<div class="top" style="background:#46307A"><div class="bar"><a class="b back" href="#choices" aria-label="Back">&lsaquo;</a><a class="b u" href="#support">Urgent help</a></div><h1>What would help you most right now?</h1><p>Choose one. You can change it at any time.</p></div>
+<div class="in"><div id="opts" style="display:grid;gap:10px"></div><div class="card" style="background:var(--gold)" aria-live="polite"><p style="font-weight:700">You could start with</p><p id="ot" style="font-size:24px;line-height:1.15;font-weight:900"></p><p id="ox"></p></div><p class="note" style="text-align:left">This is a suggestion, not a diagnosis. A health professional can advise you.</p><a class="b" href="#support">See who can help</a></div>
+</section>
+<section id="someone" data-nav="home" hidden>
+<div class="top" style="background:#A8324F"><div class="bar"><a class="b back" href="#choices" aria-label="Back">&lsaquo;</a><a class="b u" href="#support">Urgent help</a></div><h1>Help someone</h1><p>You do not need perfect words. Listening is a good start.</p></div>
+<div class="in"><div class="card"><h2>Signs to notice</h2><p>Big changes in mood, sleep, money, work or friendships. One sign alone does not prove anything.</p></div><div class="card" style="background:var(--mint)"><h2>Try saying</h2><ul><li>&ldquo;I care about you, and I have noticed a change.&rdquo;</li><li>&ldquo;How have things been lately?&rdquo;</li><li>&ldquo;I can help you find support.&rdquo;</li></ul></div><div class="card"><h2>Try to avoid</h2><ul><li>Blaming, shaming or threatening</li><li>Talking while they are drunk or high</li><li>Promising to keep a danger secret</li></ul></div><a class="b" href="#support">Find support together</a></div>
+</section>
+<section id="learn" data-nav="learn" hidden>
+<div class="top" style="background:#1D5C8F"><div class="bar"><a class="b back" href="#choices" aria-label="Back">&lsaquo;</a><a class="b u" href="#support">Urgent help</a></div><h1>Myth or fact?</h1><p>Tap your answer to see if you are right.</p></div>
+<div class="in"><div class="quiz"><p id="qn" style="font-weight:700;color:#C9D8F0"></p><p class="q" id="q"></p><div class="two" id="ans"><button type="button" id="my" style="background:#fff">Myth</button><button type="button" id="fa" style="background:var(--gold)">Fact</button></div><div id="res" aria-live="polite"><p id="r" style="font-size:20px;font-weight:900;color:var(--gold)"></p><p id="w"></p></div><button type="button" id="nx" style="background:#fff;margin-top:auto" hidden></button></div><div class="card"><h2>About drugs</h2><p>Drugs can affect the body, mood, money and relationships. Support helps at any stage.</p></div><div class="card"><h2>About alcohol</h2><p>Alcohol can harm the liver, heart and mental health. Drinking less lowers the risk.</p></div></div>
+</section>
+<section id="types" data-nav="types" hidden>
+<div class="top" style="background:#0F5C4D"><div class="bar"><a class="b back" href="#choices" aria-label="Back">&lsaquo;</a><a class="b u" href="#support">Urgent help</a></div><h1>Types of support</h1><p>People often use more than one. There is no single right order.</p></div>
+<div class="in"><div class="card" style="gap:3px"><h2>Medicine</h2><p>A doctor may prescribe medicine to ease withdrawal or cravings.</p></div><div class="card" style="gap:3px;margin-left:14px;background:#E3F1EC"><h2>Counselling</h2><p>You talk with a trained person and build new ways to cope.</p></div><div class="card" style="gap:3px;margin-left:28px;background:var(--mint)"><h2>Rehabilitation</h2><p>A structured programme helps you recover and rebuild daily life.</p></div><div class="card" style="gap:3px;margin-left:42px;background:#B6DCD0"><h2>Aftercare</h2><p>Check-ins and peer groups help you stay well after treatment.</p></div><a class="b" href="#support">Find a service</a></div>
+</section>
+<section id="support" data-nav="types" hidden>
+<div class="top" style="background:#FFB648;color:var(--ink)"><div class="bar"><a class="b back" href="#choices" aria-label="Back">&lsaquo;</a><span style="font-size:15px">Private. No login.</span></div><h1>You can talk to someone</h1><p>No judgement. Just the next step.</p></div>
+<div class="in"><div class="card" style="background:var(--red);color:#fff;gap:4px"><h2>In danger right now?</h2><p>If someone cannot wake up or is struggling to breathe, call your local emergency number now.</p></div><div id="svc" style="display:grid;gap:10px"></div><div class="card" style="background:var(--gold)"><h2>What happens when you call</h2><ol><li>Someone answers and asks how they can help.</li><li>You share only what you want to.</li><li>They explain your options. You decide what is next.</li></ol></div></div>
+</section>
+<p class="note" id="foot" style="padding:0 24px 12px">Student concept for SDG 3.5. Not a real support service.</p>
+<nav id="nav" hidden><a href="#choices" data-k="home">Home</a><a href="#learn" data-k="learn">Learn</a><a href="#types" data-k="types">Support</a></nav>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),mk=(p,t,c)=>{const b=document.createElement(p);b.textContent=t;if(c)b.className=c;return b};
+const T=[["Today can feel heavy.","You do not have to carry it alone.","Take the first step"],["You showed up. That counts.","Small steps still move you forward.","Take another step"],["Talking can lighten the load.","You choose what to share.","One more step"],["Look how far you came.","What do you need now?",""]];
+const lit=["#2F8F79","#55AE98","#8ECDBB","#F1FBF7"];
+let k=0;
+const climb=()=>{const top=k===3,c=top?"#12332D":"#fff";$('sky').style.backgroundColor=["#10213F","#46307A","#A8324F","#FFB648"][k];$('sky').style.color=c;$('stars').style.opacity=[1,.6,.15,0][k];$('sun').style.transform=`translateY(${[540,380,240,112][k]}px)`;$('man').style.transform=`translate(${49+97.5*k}px,${294-50*k}px)`;$('limbs').setAttribute('stroke',c);$('face').setAttribute('fill',c);$('arm').setAttribute('d',top?'M0-58L27-76':'M0-58L17-44');[...$('stairs').children].forEach((r,i)=>r.setAttribute('fill',i<=k?lit[i]:'#174F45'));$('t').textContent=T[k][0];$('s').textContent=T[k][1];$('go').textContent=T[k][2];$('climb').hidden=top;$('choices').hidden=!top};
+$('go').onclick=()=>{k=Math.min(3,k+1);climb();if(k===3)$('choices').querySelector('a').focus({preventScroll:true})};
+const O=[["Someone to talk to","Counselling","Talk privately with a trained person about what is going on."],["Medical help","A doctor or clinic","Do not stop suddenly on your own if you use every day. A doctor can help you do it safely."],["A place to recover","Rehabilitation","A structured programme with daily support."],["Staying on track","Aftercare","Ongoing support after treatment, such as peer groups."]];
+const pick=n=>{[...$('opts').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));$('ot').textContent=O[n][1];$('ox').textContent=O[n][2]};
+O.forEach((o,i)=>{const b=mk('button',o[0],'opt');b.type='button';b.onclick=()=>pick(i);$('opts').append(b)});pick(0);
+const Q=[["Addiction is only a lack of willpower.","m","It is a health condition, and it can be treated."],["You must hit rock bottom before getting help.","m","Getting help early can prevent more harm."],["Alcohol can harm health even where it is legal.","f","WHO linked about 2.6 million deaths in 2019 to alcohol."]];
+let q=0;
+const ask=()=>{$('qn').textContent=`Question ${q+1} of 3`;$('q').textContent=Q[q][0];$('ans').hidden=false;$('res').hidden=true;$('nx').hidden=true};
+const say=a=>{$('r').textContent=(a===Q[q][1]?'Correct. ':'Not quite. ')+(Q[q][1]==='m'?'It is a myth.':'It is a fact.');$('w').textContent=Q[q][2];$('ans').hidden=true;$('res').hidden=false;$('nx').hidden=false;$('nx').textContent=q===2?'Start again':'Next question'};
+$('my').onclick=()=>say('m');$('fa').onclick=()=>say('f');$('nx').onclick=()=>{q=(q+1)%3;ask()};ask();
+["Helpline","Local support centre"].forEach(n=>{const d=mk('div','','card svc'),p=mk('p','Number and hours to be added'),b=mk('button','Call');b.type='button';b.setAttribute('aria-label','Call '+n);p.setAttribute('aria-live','polite');b.onclick=()=>{p.textContent='This is a concept. A checked number will go here.'};d.append(mk('h2',n),p,b);$('svc').append(d)});
+const show=()=>{let h=location.hash.slice(1);if(h==='choices'){k=3;climb();h='home'}else if(!$(h)||$(h).tagName!=='SECTION'){h='home'}
+document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==h);const n=$(h).dataset.nav;$('nav').hidden=!n;$('foot').hidden=false;$('foot').style.cssText=n?'padding:0 24px 12px':'padding:0 24px 14px;margin:0;background:#0A3B32;color:#CFE8E0';document.querySelectorAll('nav a').forEach(a=>a.dataset.k===n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
