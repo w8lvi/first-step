@@ -117,7 +117,7 @@ const say=a=>{$('r').textContent=(a===Q[q][1]?'Correct. ':'Not quite. ')+(Q[q][1
 $('my').onclick=()=>say('m');$('fa').onclick=()=>say('f');$('nx').onclick=()=>{q=(q+1)%3;ask()};ask();
 ["Helpline","Local support centre"].forEach(n=>{const d=mk('div','','card svc'),p=mk('p','Number and hours to be added'),b=mk('button','Call');b.type='button';b.setAttribute('aria-label','Call '+n);p.setAttribute('aria-live','polite');b.onclick=()=>{p.textContent='This is a concept. A checked number will go here.'};d.append(mk('h2',n),p,b);$('svc').append(d)});
 const show=()=>{let h=location.hash.slice(1);if(h==='choices'){k=3;climb();h='home'}else if(!$(h)||$(h).tagName!=='SECTION'){h='home'}
-document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==h);const n=$(h).dataset.nav;$('nav').hidden=!n;$('foot').hidden=false;$('foot').style.cssText=n?'padding:0 24px 12px':'padding:0 24px 14px;margin:0;background:#0A3B32;color:#CFE8E0';document.querySelectorAll('nav a').forEach(a=>a.dataset.k===n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0);$('app').scrollTop=0};
+document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==h);const n=$(h).dataset.nav;$('nav').hidden=!n;$('foot').hidden=h!=='support';$('foot').style.cssText=n?'padding:0 24px 12px':'padding:0 24px 14px;margin:0;background:#0A3B32;color:#CFE8E0';document.querySelectorAll('nav a').forEach(a=>a.dataset.k===n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0);$('app').scrollTop=0};
 const fit=()=>$('app').style.zoom=innerWidth<520?1:Math.max(.6,Math.min(1,(innerHeight-44)/844));
 addEventListener('resize',fit);fit();
 addEventListener('hashchange',show);show();
